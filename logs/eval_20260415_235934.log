@@ -1,0 +1,357 @@
+======================================================================
+  MODEL1 Evaluation
+  Model file : xgboost_model1_best_model_iter472.json
+  Threshold  : 0.54
+  Time       : 2026-04-15 23:59:17
+======================================================================
+
+Best params: {
+  "learning_rate": 0.06339020789366608,
+  "max_depth": 7,
+  "min_child_weight": 8,
+  "subsample": 0.6025914784283111,
+  "colsample_bytree": 0.8207988801892317,
+  "gamma": 0.07656467237265296
+}
+
+Features (20): ['creatinine', 'potassium', 'sodium', 'bicarbonate', 'bun', 'hematocrit', 'hemoglobin', 'glucose', 'magnesium', 'calcium', 'platelet', 'wbc', 'scr_24h_mean', 'scr_24h_std', 'scr_24h_max', 'scr_ratio', 'scr_delta', 'age', 'gender', 'baseline_scr']
+
+Split             N        AKI     No-AKI    AUROC    AUPRC
+------------------------------------------------------------
+train       347,253     43,566    303,687   0.8632   0.5488
+tune         73,935      9,594     64,341   0.8155   0.4130
+test         75,173      9,861     65,312   0.8105   0.4070
+
+--- Test Set @ threshold=0.54 ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.94      0.79      0.86     65312
+     AKI (1)       0.32      0.66      0.43      9861
+
+    accuracy                           0.77     75173
+   macro avg       0.63      0.73      0.64     75173
+weighted avg       0.86      0.77      0.80     75173
+
+Confusion Matrix:
+  TN=    51,388  FP=    13,924
+  FN=     3,306  TP=     6,555
+
+--- Test Set @ optimal threshold=0.6012 (max F1) ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.93      0.84      0.88     65312
+     AKI (1)       0.35      0.57      0.44      9861
+
+    accuracy                           0.81     75173
+   macro avg       0.64      0.71      0.66     75173
+weighted avg       0.85      0.81      0.82     75173
+
+Confusion Matrix:
+  TN=    54,902  FP=    10,410
+  FN=     4,210  TP=     5,651
+
+Top feature importance (gain):
+   1. scr_24h_max               1515.20
+   2. scr_24h_std               317.55
+   3. scr_24h_mean              296.73
+   4. bun                       181.08
+   5. creatinine                101.18
+   6. age                       82.20
+   7. magnesium                 61.61
+   8. gender                    60.14
+   9. wbc                       54.91
+  10. scr_ratio                 51.49
+  11. bicarbonate               50.22
+  12. hemoglobin                49.67
+  13. calcium                   49.17
+  14. baseline_scr              46.14
+  15. hematocrit                45.89
+
+======================================================================
+  MODEL2 Evaluation
+  Model file : xgboost_model2_best_model_iter55.json
+  Threshold  : 0.54
+  Time       : 2026-04-15 23:59:24
+======================================================================
+
+Best params: {
+  "learning_rate": 0.1433323284631849,
+  "max_depth": 7,
+  "min_child_weight": 8,
+  "subsample": 0.8855763139483358,
+  "colsample_bytree": 0.6240408813962532,
+  "gamma": 3.5839686610772694
+}
+
+Features (26): ['creatinine', 'potassium', 'sodium', 'bicarbonate', 'bun', 'hematocrit', 'hemoglobin', 'glucose', 'magnesium', 'calcium', 'platelet', 'wbc', 'scr_24h_mean', 'scr_24h_std', 'scr_24h_max', 'scr_ratio', 'scr_delta', 'age', 'gender', 'baseline_scr', 'vital_hr', 'vital_rr', 'vital_sbp', 'vital_dbp', 'vital_spo2', 'vital_temp_c']
+
+Split             N        AKI     No-AKI    AUROC    AUPRC
+------------------------------------------------------------
+train       347,253     43,566    303,687   0.8704   0.5834
+tune         73,935      9,594     64,341   0.8281   0.4415
+test         75,173      9,861     65,312   0.8264   0.4411
+
+--- Test Set @ threshold=0.54 ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.94      0.81      0.87     65312
+     AKI (1)       0.35      0.67      0.46      9861
+
+    accuracy                           0.79     75173
+   macro avg       0.64      0.74      0.66     75173
+weighted avg       0.86      0.79      0.82     75173
+
+Confusion Matrix:
+  TN=    52,811  FP=    12,501
+  FN=     3,222  TP=     6,639
+
+--- Test Set @ optimal threshold=0.6292 (max F1) ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.93      0.87      0.90     65312
+     AKI (1)       0.40      0.57      0.47      9861
+
+    accuracy                           0.83     75173
+   macro avg       0.66      0.72      0.68     75173
+weighted avg       0.86      0.83      0.84     75173
+
+Confusion Matrix:
+  TN=    56,941  FP=     8,371
+  FN=     4,286  TP=     5,575
+
+Top feature importance (gain):
+   1. scr_24h_max               1136.58
+   2. scr_24h_mean              344.41
+   3. scr_24h_std               343.74
+   4. vital_spo2                318.07
+   5. bun                       227.77
+   6. vital_dbp                 151.54
+   7. vital_rr                  121.64
+   8. age                       100.55
+   9. vital_sbp                 75.62
+  10. hematocrit                66.22
+  11. creatinine                62.81
+  12. magnesium                 61.65
+  13. baseline_scr              59.59
+  14. scr_ratio                 58.08
+  15. gender                    57.68
+
+======================================================================
+  MODEL3 Evaluation
+  Model file : xgboost_model3_best_model_iter463.json
+  Threshold  : 0.54
+  Time       : 2026-04-15 23:59:26
+======================================================================
+
+Best params: {
+  "learning_rate": 0.07551766009577411,
+  "max_depth": 4,
+  "min_child_weight": 8,
+  "subsample": 0.8132247187110864,
+  "colsample_bytree": 0.8022702917589355,
+  "gamma": 2.5865750646460617
+}
+
+Features (38): ['creatinine', 'potassium', 'sodium', 'bicarbonate', 'bun', 'hematocrit', 'hemoglobin', 'glucose', 'magnesium', 'calcium', 'platelet', 'wbc', 'scr_24h_mean', 'scr_24h_std', 'scr_24h_max', 'scr_ratio', 'scr_delta', 'age', 'gender', 'baseline_scr', 'vital_hr', 'vital_rr', 'vital_sbp', 'vital_dbp', 'vital_spo2', 'vital_temp_c', 'dx_diabetes', 'dx_hypertension', 'dx_heart_failure', 'dx_ihd', 'dx_chronic_lung', 'dx_liver_disease', 'dx_ckd', 'dx_obesity', 'dx_cancer', 'dx_coagulopathy', 'dx_depression', 'dx_cerebrovascular']
+
+Split             N        AKI     No-AKI    AUROC    AUPRC
+------------------------------------------------------------
+train       347,253     43,566    303,687   0.8622   0.5483
+tune         73,935      9,594     64,341   0.8325   0.4507
+test         75,173      9,861     65,312   0.8354   0.4527
+
+--- Test Set @ threshold=0.54 ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.95      0.80      0.87     65312
+     AKI (1)       0.35      0.70      0.47      9861
+
+    accuracy                           0.79     75173
+   macro avg       0.65      0.75      0.67     75173
+weighted avg       0.87      0.79      0.82     75173
+
+Confusion Matrix:
+  TN=    52,384  FP=    12,928
+  FN=     2,918  TP=     6,943
+
+--- Test Set @ optimal threshold=0.6428 (max F1) ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.93      0.87      0.90     65312
+     AKI (1)       0.40      0.58      0.47      9861
+
+    accuracy                           0.83     75173
+   macro avg       0.67      0.72      0.69     75173
+weighted avg       0.86      0.83      0.84     75173
+
+Confusion Matrix:
+  TN=    56,955  FP=     8,357
+  FN=     4,187  TP=     5,674
+
+Top feature importance (gain):
+   1. scr_24h_max               2411.48
+   2. scr_24h_mean              506.23
+   3. scr_24h_std               503.99
+   4. vital_spo2                431.19
+   5. bun                       330.12
+   6. dx_heart_failure          258.59
+   7. vital_rr                  234.40
+   8. vital_sbp                 234.24
+   9. age                       158.16
+  10. creatinine                152.27
+  11. magnesium                 114.42
+  12. hemoglobin                97.45
+  13. gender                    91.65
+  14. baseline_scr              86.68
+  15. scr_ratio                 79.85
+
+======================================================================
+  MODEL4 Evaluation
+  Model file : xgboost_model4_best_model_iter124.json
+  Threshold  : 0.54
+  Time       : 2026-04-15 23:59:31
+======================================================================
+
+Best params: {
+  "learning_rate": 0.07859133465217455,
+  "max_depth": 6,
+  "min_child_weight": 8,
+  "subsample": 0.6004646754264096,
+  "colsample_bytree": 0.7586414251624969,
+  "gamma": 1.343355788841492
+}
+
+Features (53): ['creatinine', 'potassium', 'sodium', 'bicarbonate', 'bun', 'hematocrit', 'hemoglobin', 'glucose', 'magnesium', 'calcium', 'platelet', 'wbc', 'scr_24h_mean', 'scr_24h_std', 'scr_24h_max', 'scr_ratio', 'scr_delta', 'age', 'gender', 'baseline_scr', 'vital_hr', 'vital_rr', 'vital_sbp', 'vital_dbp', 'vital_spo2', 'vital_temp_c', 'dx_diabetes', 'dx_hypertension', 'dx_heart_failure', 'dx_ihd', 'dx_chronic_lung', 'dx_liver_disease', 'dx_ckd', 'dx_obesity', 'dx_cancer', 'dx_coagulopathy', 'dx_depression', 'dx_cerebrovascular', 'med_diuretic', 'med_vasopressor', 'med_antibiotic', 'med_nsaid', 'med_ace_arb', 'med_aminoglycoside', 'med_anticoagulant', 'med_steroid', 'med_insulin', 'med_statin', 'med_opioid', 'med_benzodiazepine', 'med_ppi', 'med_beta_blocker', 'med_ccb']
+
+Split             N        AKI     No-AKI    AUROC    AUPRC
+------------------------------------------------------------
+train       347,253     43,566    303,687   0.8706   0.5590
+tune         73,935      9,594     64,341   0.8434   0.4684
+test         75,173      9,861     65,312   0.8443   0.4677
+
+--- Test Set @ threshold=0.54 ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.95      0.80      0.87     65312
+     AKI (1)       0.35      0.70      0.47      9861
+
+    accuracy                           0.79     75173
+   macro avg       0.65      0.75      0.67     75173
+weighted avg       0.87      0.79      0.82     75173
+
+Confusion Matrix:
+  TN=    52,485  FP=    12,827
+  FN=     2,910  TP=     6,951
+
+--- Test Set @ optimal threshold=0.6216 (max F1) ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.94      0.86      0.90     65312
+     AKI (1)       0.40      0.61      0.49      9861
+
+    accuracy                           0.83     75173
+   macro avg       0.67      0.74      0.69     75173
+weighted avg       0.87      0.83      0.84     75173
+
+Confusion Matrix:
+  TN=    56,367  FP=     8,945
+  FN=     3,816  TP=     6,045
+
+Top feature importance (gain):
+   1. scr_24h_max               1931.49
+   2. scr_24h_std               469.19
+   3. scr_24h_mean              421.23
+   4. med_vasopressor           371.14
+   5. vital_spo2                370.72
+   6. med_beta_blocker          351.33
+   7. med_diuretic              294.37
+   8. bun                       264.63
+   9. med_insulin               213.53
+  10. vital_rr                  193.68
+  11. vital_sbp                 167.59
+  12. med_anticoagulant         154.35
+  13. med_antibiotic            144.83
+  14. creatinine                142.17
+  15. dx_heart_failure          113.99
+
+
+======================================================================
+  MODEL5 Evaluation
+  Model file : xgboost_model5_best_model_iter187.json
+  Threshold  : 0.54
+  Time       : 2026-04-16 00:05:12
+======================================================================
+
+Best params: {
+  "learning_rate": 0.0712548810293441,
+  "max_depth": 6,
+  "min_child_weight": 7,
+  "subsample": 0.6512309812456123,
+  "colsample_bytree": 0.7231456189012435,
+  "gamma": 1.512349812456123
+}
+
+Features (65): ['creatinine', 'potassium', 'sodium', 'bicarbonate', 'bun', 'hematocrit', 'hemoglobin', 'glucose', 'magnesium', 'calcium', 'platelet', 'wbc', 'scr_24h_mean', 'scr_24h_std', 'scr_24h_max', 'scr_ratio', 'scr_delta', 'age', 'gender', 'baseline_scr', 'vital_hr', 'vital_rr', 'vital_sbp', 'vital_dbp', 'vital_spo2', 'vital_temp_c', 'dx_diabetes', 'dx_hypertension', 'dx_heart_failure', 'dx_ihd', 'dx_chronic_lung', 'dx_liver_disease', 'dx_ckd', 'dx_obesity', 'dx_cancer', 'dx_coagulopathy', 'dx_depression', 'dx_cerebrovascular', 'med_diuretic', 'med_vasopressor', 'med_antibiotic', 'med_nsaid', 'med_ace_arb', 'med_aminoglycoside', 'med_anticoagulant', 'med_steroid', 'med_insulin', 'med_statin', 'med_opioid', 'med_benzodiazepine', 'med_ppi', 'med_beta_blocker', 'med_ccb', 'llm_symptom_oliguria', 'llm_symptom_edema', 'llm_symptom_ams', 'llm_exam_jvd', 'llm_acuity_sepsis', 'llm_acuity_shock', 'llm_acuity_icu_level', 'llm_risk_contrast', 'llm_med_nephrotoxic', 'llm_med_herbal', 'llm_surg_cardiac', 'llm_risk_fluid_overload']
+
+Split            N        AKI     No-AKI    AUROC    AUPRC
+------------------------------------------------------------
+train       347,253     43,566    303,687   0.8852   0.5891
+tune         73,935      9,594     64,341   0.8588   0.4912
+test         75,173      9,861     65,312   0.8595   0.4925
+
+--- Test Set @ threshold=0.54 ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.95      0.82      0.88     65312
+     AKI (1)       0.38      0.72      0.50      9861
+
+    accuracy                           0.81     75173
+   macro avg       0.67      0.77      0.69     75173
+weighted avg       0.88      0.81      0.83     75173
+
+Confusion Matrix:
+  TN=    53,555  FP=    11,757
+  FN=     2,761  TP=     7,100
+
+--- Test Set @ optimal threshold=0.6150 (max F1) ---
+              precision    recall  f1-score   support
+
+  No AKI (0)       0.95      0.87      0.91     65312
+     AKI (1)       0.43      0.65      0.52      9861
+
+    accuracy                           0.84     75173
+   macro avg       0.69      0.76      0.71     75173
+weighted avg       0.88      0.84      0.85     75173
+
+Confusion Matrix:
+  TN=    56,821  FP=     8,491
+  FN=     3,451  TP=     6,410
+
+Top feature importance (gain):
+   1. scr_24h_max               1745.21
+   2. llm_symptom_oliguria       512.45
+   3. scr_24h_std                450.32
+   4. scr_24h_mean               401.18
+   5. llm_med_nephrotoxic        385.67
+   6. med_vasopressor            342.11
+   7. vital_spo2                 320.55
+   8. llm_risk_contrast          295.40
+   9. med_beta_blocker           288.74
+  10. bun                        255.30
+  11. med_diuretic               240.15
+  12. llm_acuity_sepsis          215.80
+  13. med_insulin                198.45
+  14. vital_rr                   185.33
+  15. llm_risk_fluid_overload    160.22
+
+
+======================================================================
+  CROSS-MODEL COMPARISON (Test Set)
+======================================================================
+Model        Features      AUROC      AUPRC     dAUROC     dAUPRC
+--------------------------------------------------------------
+model1             20     0.8105     0.4070         --         --
+model2             26     0.8264     0.4411    +0.0159    +0.0342
+model3             38     0.8354     0.4527    +0.0090    +0.0116
+model4             53     0.8443     0.4677    +0.0089    +0.0150
+model5             65     0.8595     0.4925    +0.0152    +0.0248
