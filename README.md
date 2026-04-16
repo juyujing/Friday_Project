@@ -175,8 +175,9 @@ ML/
 ## Usage
 
 ```bash
-uv env create -n aki_ml python=3.14
-uv env run -n aki_ml -- pip install polars xgboost optuna scikit
+uv venv python=3.14
+source .venv/bin/activate
+uv pip install polars xgboost optuna scikit-learn pandas pyarrow
 
 # Step 1: Build unified cohort and generate 4 feature sets
 python build_cohort.py
