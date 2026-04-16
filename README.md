@@ -195,4 +195,4 @@ python test.py model1 model4
 
 ## Environment
 
-- Python 3.12 with Polars, XGBoost (GPU), Optuna, scikit-learn, Pandas, and PyArrow
+- Python 3.14 with Polars, XGBoost (GPU), Optuna, scikit-learn, Pandas, and PyArrow
